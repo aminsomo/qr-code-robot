@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Robot - Micro:bit</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            text-align: center; 
+            padding: 50px; 
+            background-color: #f4f7f9;
+            color: #333;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1 { color: #2c3e50; margin-bottom: 30px; }
+        input { 
+            width: 80%; 
+            padding: 12px; 
+            margin: 10px 0; 
+            border: 1px solid #ddd; 
+            border-radius: 8px;
+        }
+        button { 
+            padding: 12px 25px; 
+            font-size: 16px; 
+            margin: 10px; 
+            cursor: pointer; 
+            border: none; 
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        #loginBtn { background-color: #3498db; color: white; width: 85%; }
+        #connectBtn { background-color: #2ecc71; color: white; }
+        #goBtn { background-color: #e67e22; color: white; }
+        #goBtn:disabled { background-color: #bdc3c7; cursor: not-allowed; }
+        #logoutBtn { background-color: #e74c3c; color: white; margin-top: 40px; font-size: 14px; }
+        
+        .hidden { display: none; }
+        #status { font-weight: bold; margin-top: 20px; color: #7f8c8d; }
+        #loginError { color: #e74c3c; font-size: 14px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Robot Admin</h1>
+
+        <div id="loginSection">
+            <p>Veuillez vous identifier pour accéder au robot.</p>
+            <input type="email" id="email" placeholder="Email de l'administrateur">
+            <input type="password" id="password" placeholder="Mot de passe">
+            <button id="loginBtn">Se connecter</button>
+            <p id="loginError"></p>
+        </div>
+
+        <div id="adminSection" class="hidden">
+            <button id="connectBtn">1. Connecter le Robot</button>
+            <button id="goBtn" disabled>2. Tester le signal "GO"</button>
+            
+            <p id="status">Statut : Déconnecté</p>
+
+            <button id="logoutBtn">Déconnexion</button>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+
+</body>
+</html>
